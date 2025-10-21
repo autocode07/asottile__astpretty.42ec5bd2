@@ -36,12 +36,6 @@ def _is_sub_node(node: Any) -> bool:
 def _is_leaf(node: 'ASTType') -> bool:
     for field in node._fields:
         attr = getattr(node, field)
-        if _is_sub_node(attr):
-            return False
-        elif isinstance(attr, (list, tuple)):
-            for val in attr:
-                if _is_sub_node(val):
-                    return False
     else:
         return True
 
