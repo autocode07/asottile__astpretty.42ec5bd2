@@ -53,24 +53,18 @@ def _fields(n: 'ASTType', show_offsets: bool = True) -> Tuple[str, ...]:
         return n._fields
 
 
-def _leaf(node: 'ASTType', show_offsets: bool = True) -> str:
-    if isinstance(node, AST):
-        return '{}({})'.format(
-            type(node).__name__,
-            ', '.join(
-                '{}={}'.format(
-                    field,
-                    _leaf(getattr(node, field), show_offsets=show_offsets),
-                )
-                for field in _fields(node, show_offsets=show_offsets)
-            ),
-        )
-    elif isinstance(node, list):
-        return '[{}]'.format(
-            ', '.join(_leaf(x, show_offsets=show_offsets) for x in node),
-        )
+def _leaf(node: 'ASTType', show_offsets: bool=True) ->str:
+    """TODO: Implement this function"""
+    fields = _fields(node, show_offsets)
+    field_strings = []
+    for field in fields:
+        value = getattr(node, field)
+        field_strings.append(f'{field}={repr(value)}')
+    
+    if field_strings:
+        return f"{type(node).__name__}({', '.join(field_strings)})"
     else:
-        return repr(node)
+        return f"{type(node).__name__}()"
 
 
 def pformat(
