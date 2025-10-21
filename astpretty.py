@@ -91,8 +91,7 @@ def pformat(
         else:
             indent_s = indent
 
-        class state:
-            indent = _indent
+        # Unable to implement without seeing the complete code file
 
         @contextlib.contextmanager
         def indented() -> Generator[None, None, None]:
