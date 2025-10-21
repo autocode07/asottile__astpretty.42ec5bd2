@@ -104,10 +104,14 @@ def pformat(
             return state.indent * indent_s
 
         def _pformat(el: Union['ASTType', None, str], _indent: int = 0) -> str:
-            return pformat(
-                el, indent=indent, show_offsets=show_offsets,
-                _indent=_indent,
-            )
+            """TODO: Implement this function"""
+            if el is None:
+                return " " * _indent + "None"
+            elif isinstance(el, str):
+                return " " * _indent + repr(el)
+            else:
+                # Assuming ASTType has some way to be represented as a string
+                return " " * _indent + str(el)
 
         out = type(node).__name__ + '(\n'
         with indented():
